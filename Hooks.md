@@ -1,15 +1,20 @@
 # Rack-App Hooks Example
 
-The provided example demonstrates the use of hooks in the `Rack::App` framework. Hooks allow developers to execute specific code blocks before or after the main execution of an endpoint, providing a mechanism for setting up or cleaning up resources, modifying request or response data, or performing other tasks.
+The provided example demonstrates the use of hooks in the `Rack::App` framework. Hooks allow developers to execute specific code blocks before or after the main execution of an endpoint.
 
-In the example:
-- The `before` hook is used to set an instance variable `@say` with the value 'Hello' before the main execution of the endpoint.
-- The `after` hook is defined to execute after the main execution block, and it's given the string 'after the execution block' as its content.
-- An endpoint `/say` is defined, which response with a concatenated string of the `@say` instance variable and another variable `@word` with the value 'World'.
+## Before Hook
 
-The result of accessing the `/say` endpoint would be the string "Hello, World!" followed by the message from the `after` hook.
+The `before` hook is utilized to set up or prepare resources before the main execution of an endpoint. In the example, this hook sets an instance variable `@say` with the value 'Hello.' This means that before the endpoint's main execution block runs, the `@say` variable is initialized and ready for use.
 
-Hooks in `Rack::App` provide a powerful way to manage and modify the request-response lifecycle, allowing for greater flexibility and control over the application's behavior.
+## After Hook
+
+The `after` hook is designed to execute after the main execution block of an endpoint. In the example, the `after` hook is given the string 'after the execution block' as its content. This can be used for cleanup operations, logging, or any other tasks that need to be performed after the primary response has been generated.
+
+## Endpoint Example
+
+An endpoint `/say` is defined, which responds with a concatenated string of the `@say` instance variable and another variable `@word` with the value 'World.' The result of accessing this endpoint would be the "Hello, World!" followed by the message from the `after` hook.
+
+Hooks in `Rack::App` offer a powerful way to manage and modify the request-response lifecycle, granting developers greater flexibility and control over the application's behavior.
 
 ```ruby
 require "rack/app"
