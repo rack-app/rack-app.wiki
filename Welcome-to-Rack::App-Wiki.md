@@ -1,1 +1,0 @@
-Here you'll find examples to help you create the web application you're looking for.
