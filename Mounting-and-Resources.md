@@ -6,8 +6,6 @@ The example demonstrates organizing and mounting different resources or sub-appl
 
 - **Namespaces**: The `namespace` method allows you to group related endpoints under a common prefix. In the example, a namespace `/affects_mounting_too` is defined, and within it, an endpoint from the `NotChild` class is mounted to `/not_child.`
 
-- **Endpoints**: The main application defines a root endpoint (`/`) that responds with the string 'some root endpoint.' The `Child` class also defines an endpoint `/some` that responds with 'Hello, World!'.
-
 This example highlights the flexibility of `Rack::App` in structuring and organizing different resources, making it easier to manage and scale applications with multiple components or functionalities.
 
 > app.rb
