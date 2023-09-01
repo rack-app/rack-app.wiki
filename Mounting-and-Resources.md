@@ -1,5 +1,3 @@
-# Mounting and Resources
-
 The example demonstrates organizing and mounting different resources or sub-applications within a primary `Rack::App` application.
 
 ## Overview
