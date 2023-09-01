@@ -1,5 +1,3 @@
-Rack-App: 
-
 The provided example demonstrates how to add support for different content formats in a `Rack::App` application. This is achieved using the `formats` method, which allows you to define responses based on specific file extensions or content types.
 
 In the example:
