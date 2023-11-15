@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -eE
+
+(
+  type tr
+  type dirname
+  type basename
+  type readlink
+  type sed
+  type find
+  type echo
+) 1>/dev/null
+
+cd "$(dirname "${0}")"
+[[ -n ${PWD} ]]
+
+export OUT="${PWD}/knowledge.md"
+export WDP
+WDP="$(readlink -f "${PWD}/..")"
+[[ -n ${WDP} ]]
+
+printf "# rack-app\n\n" >${OUT}
+
+find "${WDP}" \
+  -type f \
+  -name '*.md' \
+  -not -path "*/${PWD}/*" \
+  -print0 |
+  while IFS= read -r -d '' file; do
+    declare name
+    name="$(basename "${file}" ".md" | tr '-' ' ')"
+    printf '\n\n## %s\n\n' "${name}" >>"${OUT}"
+    sed -e 's/^#\(.*\)/##\1/' <"${file}" >>"${OUT}"
+  done
